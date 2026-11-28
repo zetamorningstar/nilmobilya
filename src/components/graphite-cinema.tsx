@@ -9,7 +9,7 @@ export function GraphiteCinema() {
   useLayoutEffect(() => {
     const force = new URLSearchParams(window.location.search).get("intro") === "1";
     if (
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 1099px), (pointer: coarse)").matches ||
   (!force && sessionStorage.getItem(KEY))
 ) {
   setVisible(false);
