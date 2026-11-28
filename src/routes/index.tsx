@@ -170,15 +170,15 @@ function Index() {
                 <p className="nil-project-hero__eyebrow"><span>NİL MOBİLYA · ÖZEL ÜRETİM VE AHŞAP TASARIM</span><i aria-hidden="true"/></p>
                 <h1>Mekânınıza Özel Tasarım,<br/><em>Ölçünüze Özel Üretim.</em></h1>
                 <p className="nil-project-hero__lead">Eviniz, ofisiniz veya işletmeniz için ölçünüze ve ihtiyacınıza uygun mobilya ve ahşap uygulamalar üretiyoruz. Size uygun çözümleri birlikte planlayalım.</p>
-                <div className="nil-project-hero__actions">
-                  <a className="nil-project-hero__primary" href="#koleksiyon">Evime Özel Mobilya <ArrowRight size={17}/></a>
-                  <a className="nil-project-hero__secondary" href="#kurumsal-is-ortakligi">İşletmem İçin <ArrowRight size={17}/></a>
-                </div>
-                <div className="mt-5 flex w-full max-w-[540px] justify-center">
-                  <Link to="/sergimiz" hash="proje-fotograflari" className="group inline-flex items-center gap-2.5 border-b border-[#c8a06b]/65 pb-2 text-[12px] font-medium tracking-[.06em] text-[#e2c29a] transition-colors hover:border-[#ead0a9] hover:text-white">
-                    <span className="size-1.5 rounded-full bg-[#d7aa70] shadow-[0_0_12px_rgba(215,170,112,.65)]" aria-hidden="true" />
-                    Yaptığımız Ürünleri Gör
-                    <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"/>
+                <div className="nil-project-hero__cta-group">
+                  <div className="nil-project-hero__actions">
+                    <a className="nil-project-hero__primary" href="#koleksiyon">Evime Özel Mobilya <ArrowRight size={17}/></a>
+                    <a className="nil-project-hero__secondary" href="#kurumsal-is-ortakligi">İşletmem İçin <ArrowRight size={17}/></a>
+                  </div>
+                  <Link to="/sergimiz" hash="proje-fotograflari" className="nil-project-hero__portfolio group">
+                    <span className="nil-project-hero__portfolio-icon" aria-hidden="true"><Diamond size={22} strokeWidth={1.5}/></span>
+                    <span className="nil-project-hero__portfolio-label">Yaptığımız Ürünleri Gör</span>
+                    <ArrowUpRight size={20} className="nil-project-hero__portfolio-arrow" aria-hidden="true"/>
                   </Link>
                 </div>
               </div>
