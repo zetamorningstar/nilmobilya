@@ -5058,3 +5058,126 @@ html:not(.nil-staged) .nil-stage #iletisim {
     object-position: center;
   }
 }
+
+
+/* 2026 responsive section layout: no JS stage transitions.
+   Desktop retains distinct full-viewport sections; phones scroll through full content. */
+html:not(.nil-staged),
+html:not(.nil-staged) body {
+  height: auto;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+}
+html:not(.nil-staged) .nil-stage {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+html:not(.nil-staged) .nil-stage > .nil-scene {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 100svh;
+  overflow: visible;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+html:not(.nil-staged) .nil-stage > .nil-scene.is-off {
+  visibility: visible;
+  pointer-events: auto;
+}
+html:not(.nil-staged) .nil-stage > .nil-scene .nil-scene__body {
+  height: auto;
+  min-height: 0;
+}
+html:not(.nil-staged) .nil-stage #koleksiyon .kc-rebuilt {
+  height: auto;
+  min-height: 100svh;
+  overflow: visible;
+}
+html:not(.nil-staged) .nil-stage #koleksiyon .kcr-layout {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+html:not(.nil-staged) .nil-stage #koleksiyon .kcr-cards {
+  min-height: 560px;
+}
+html:not(.nil-staged) .nil-stage #koleksiyon .kcr-card {
+  min-height: 0;
+}
+@media (max-width: 1099px) {
+  html:not(.nil-staged) .nil-stage > .nil-scene {
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kc-rebuilt {
+    min-height: 0;
+    max-height: none;
+    padding: 100px 18px 32px;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-layout {
+    display: block;
+    width: 100%;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-cards {
+    min-height: 0;
+    width: 100%;
+    grid-auto-rows: auto;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-card {
+    min-height: 200px;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-card--feature {
+    min-height: 300px;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-card--3 {
+    min-height: 200px;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-values,
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-footer {
+    flex-shrink: 0;
+  }
+  .nil-stage .nil-scene [data-s="text"],
+  .nil-stage .nil-scene [data-s="fade"],
+  .nil-stage .nil-scene [data-s="frame"] {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (max-width: 620px) {
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-card {
+    flex: none;
+    width: 100%;
+    min-height: 220px;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-card--feature {
+    min-height: 310px;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-card__copy {
+    max-width: 78%;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-heading--editorial {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  html:not(.nil-staged) .nil-stage #koleksiyon .kcr-heading__quote {
+    align-self: stretch;
+  }
+  html:not(.nil-staged) .nil-stage #sergimiz [data-s="frame"] {
+    min-width: 0;
+  }
+}
