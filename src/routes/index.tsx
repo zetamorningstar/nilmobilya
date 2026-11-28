@@ -8,7 +8,6 @@ import dolapPhoto2 from "@/assets/unitevedolapofis.jpg";
 import dolapPhoto3 from "@/assets/dolapsiyah.jpg";
 import { Button } from "@/components/ui/button";
 import { useHoverPreview } from "@/components/hover-preview";
-import { StageScroll } from "@/components/stage-scroll";
 import { ReviewsMarquee } from "@/components/reviews-marquee";
 import { SiteMenu } from "@/components/site-menu";
 import { SiteSearch } from "@/components/site-search";
@@ -99,7 +98,6 @@ function Index() {
   return (
     <main className="min-h-screen text-foreground">
       <GraphiteCinema />
-      <StageScroll />
 
       {/* Sabit arka plan: koyu villa salonu. Fotoğraf: public/bg-villa.jpg */}
    <div aria-hidden="true" className="nil-bg">
