@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { useHoverPreview } from "@/components/hover-preview";
 import { StageScroll } from "@/components/stage-scroll";
 import { ReviewsMarquee } from "@/components/reviews-marquee";
-import { SiteDevelopmentNotice } from "@/components/site-development-notice";
 import { SiteMenu } from "@/components/site-menu";
 import { SiteSearch } from "@/components/site-search";
 import { GraphiteCinema } from "@/components/graphite-cinema";
@@ -139,7 +138,6 @@ function Index() {
     <main className="min-h-screen text-foreground">
       <GraphiteCinema />
       <StageScroll />
-      <SiteDevelopmentNotice />
 
       {/* Sabit arka plan: koyu villa salonu. Fotoğraf: public/bg-villa.jpg */}
    <div aria-hidden="true" className="nil-bg">
