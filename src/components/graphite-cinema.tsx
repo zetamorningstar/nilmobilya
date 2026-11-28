@@ -1,11 +1,12 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useState, type CSSProperties } from "react";
 import "./graphite-cinema.css";
 
 const KEY = "nil-graphite-cinema-v5-seen";
 const letters = [..."NİL MOBİLYA"];
 export function GraphiteCinema() {
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
+  // Default to hidden on SSR and hydration so returning visitors never see a black overlay flash.
+  const [visible, setVisible] = useState(false);
+  useLayoutEffect(() => {
     const force = new URLSearchParams(window.location.search).get("intro") === "1";
     if (
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
