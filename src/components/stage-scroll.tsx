@@ -465,6 +465,21 @@ export function initStage(options: { persist?: boolean } = {}) {
 }
 
 export function StageScroll({ persist = true }: { persist?: boolean }) {
-  useEffect(() => initStage({ persist }), [persist]);
+  useEffect(() => {
+    // Reconfigure when switching between desktop scenes and natural mobile scrolling.
+    // Without this, rotation/resizing can leave the page locked in staged mode.
+    const desktop = window.matchMedia("(min-width: 1100px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)");
+    let cleanup: (() => void) | undefined;
+    const configure = () => {
+      cleanup?.();
+      cleanup = desktop.matches ? initStage({ persist }) : undefined;
+    };
+    configure();
+    desktop.addEventListener("change", configure);
+    return () => {
+      desktop.removeEventListener("change", configure);
+      cleanup?.();
+    };
+  }, [persist]);
   return null;
 }
