@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { cn } from "@/lib/utils";
 import { works, type Work, type WorkCategory } from "@/lib/works";
 import { getSupabaseClient } from "@/lib/supabase-client";
+import { whatsappProductOfferUrl } from "@/lib/sales";
 import showcaseHero from "@/assets/custom-hero.jpg";
 
 export const Route = createFileRoute("/sergimiz")({
@@ -51,6 +52,10 @@ const CATEGORIES: readonly (readonly [WorkCategory, string])[] = [
   ["yatak", "Yatak Odası"],
   ["diger", "Diğer"],
 ];
+
+type Audience = "all" | "konut" | "ticari";
+const audienceFor = (category: WorkCategory): Audience | "belirsiz" =>
+  category === "banko" ? "ticari" : ["tv", "dolap", "yatak"].includes(category) ? "konut" : "belirsiz";
 
 type Sort = "yeni" | "eski";
 const SORTS: readonly (readonly [Sort, string])[] = [
@@ -188,6 +193,7 @@ function Tile({ item, index, onOpen }: { item: Item; index: number; onOpen: () =
 function Sergimiz() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [category, setCategory] = useState<"all" | WorkCategory>("all");
+  const [audience, setAudience] = useState<Audience>("all");
   const [sort, setSort] = useState<Sort>("yeni");
   const [open, setOpen] = useState<number | null>(null);
   const [remoteWorks, setRemoteWorks] = useState<Work[]>([]);
@@ -227,18 +233,18 @@ function Sergimiz() {
 
   // Yalnızca en az bir işi olan kategoriler gösterilir
   const chips = useMemo(
-    () => CATEGORIES.filter(([key]) => items.some((item) => item.category === key)),
-    [items],
+    () => CATEGORIES.filter(([key]) => items.some((item) => item.category === key && (audience === "all" || audienceFor(item.category) === audience))),
+    [items, audience],
   );
 
   const visible = useMemo(() => {
-    const list = category === "all" ? [...items] : items.filter((item) => item.category === category);
+    const list = items.filter((item) => (audience === "all" || audienceFor(item.category) === audience) && (category === "all" || item.category === category));
     list.sort((a, b) => {
       const diff = (Number(b.year) || 0) - (Number(a.year) || 0);
       return (sort === "yeni" ? diff : -diff) || a.order - b.order;
     });
     return list;
-  }, [items, category, sort]);
+  }, [items, audience, category, sort]);
 
   const current = open === null ? null : (visible[open] ?? null);
   const go = (step: number) =>
@@ -300,7 +306,7 @@ function Sergimiz() {
             <h1 className="mt-5 max-w-[810px] font-display text-[clamp(3.2rem,5.2vw,6.2rem)] font-medium leading-[.98] tracking-[-.028em] text-[#f0e4d7]">Tasarımlarımızı<br/><span className="text-[#d4af83]">Sergiliyoruz.</span></h1>
             <p className="mt-6 max-w-[620px] text-sm leading-7 text-[#d5c8b9] md:text-base md:leading-8">Özel üretim mobilyalarımızı, tamamlanan uygulamalarımızı ve atölyemizden gerçek paylaşımları keşfedin. İlham veren detayları bir araya getirdik.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#instagram-calismalar" className="inline-flex items-center gap-2 rounded-xl bg-[#b68d5c] px-5 py-3.5 text-sm font-semibold text-[#17110c] transition hover:bg-[#d1a879]"><Instagram size={17}/> Çalışmalarımıza göz at</a>
+              <a href="#proje-fotograflari" className="inline-flex items-center gap-2 rounded-xl bg-[#b68d5c] px-5 py-3.5 text-sm font-semibold text-[#17110c] transition hover:bg-[#d1a879]"><Instagram size={17}/> Proje fotoğraflarını incele</a>
               <a href="https://www.instagram.com/nill.mobilya/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-[#a78152]/60 bg-black/25 px-5 py-3.5 text-sm text-[#e2c29b] transition hover:bg-[#34281d]">Instagram profilimiz <ArrowUpRight size={16}/></a>
             </div>
           </div>
@@ -323,16 +329,34 @@ function Sergimiz() {
       {/* ---- Instagram gönderilerinden oluşan kart galerisi ---- */}
       <section id="instagram-calismalar" className="scroll-mt-24 bg-[radial-gradient(ellipse_at_top,#2b2119_0%,#12100e_48%,#0b0a09_100%)] px-[clamp(1.25rem,4.9vw,6rem)] py-12 md:py-16">
         <div className="mx-auto max-w-[1500px]">
+          <section id="proje-fotograflari" aria-label="Proje fotoğrafları" className="scroll-mt-24 mb-14 border-b border-[#53402e]/55 pb-12">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-[#c49c6b]">NİL MOBİLYA / PROJE VİTRİNİ</p>
+                <h2 className="mt-3 font-display text-[clamp(2.4rem,3.5vw,4rem)] text-[#f0dec9]">Çalışmalarımızı Keşfedin</h2>
+                <p className="mt-2 max-w-[680px] text-sm leading-7 text-[#b8a898]">Yayınlanan proje fotoğraflarını kullanım alanına göre inceleyin. Diğer çalışmalarımız için Instagram paylaşımlarımıza da göz atabilirsiniz.</p>
+              </div>
+              <Link to="/teklif" className="inline-flex items-center gap-2 rounded-xl border border-[#a78152]/65 px-4 py-3 text-sm text-[#e2c29b] hover:bg-[#34281d]">Projeniz için teklif alın <ArrowUpRight size={16}/></Link>
+            </div>
+            <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Kullanım alanı">
+              {([["all","Tüm çalışmalar"],["konut","Konut"],["ticari","Ticari"]] as const).map(([key,label])=>
+                <button type="button" key={key} onClick={()=>{setAudience(key);setCategory("all");setOpen(null)}} aria-pressed={audience===key}
+                  className={cn("min-h-11 rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors", audience===key?"border-[#d0a873] bg-[#b58a56] text-[#1a120c]":"border-[#56412e] bg-[#17120e] text-[#d9c4a9] hover:border-[#b48a5d]")}>{label}</button>)}
+            </div>
+            {items.length>0 ? <>
+              <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Ürün kategorisi">
+                {([["all","Tüm türler"] as const,...chips]).map(([key,label])=><button type="button" key={key} onClick={()=>{setCategory(key);setOpen(null)}} aria-pressed={category===key} className={cn("rounded-full border px-4 py-2 text-xs",category===key?"border-[#c7a06b] bg-[#5a3d20] text-[#f3e4cd]":"border-[#56412e] text-[#b5a18d] hover:border-[#b48a5d]")}>{label}</button>)}
+              </div>
+              {visible.length>0?<ul className="flex flex-wrap gap-[10px] after:grow-[10000] after:content-['']" style={{"--row-h":"clamp(170px,14.1vw,300px)"} as CSSProperties}>{visible.map((item,index)=><Tile key={item.image+index} item={item} index={index} onOpen={()=>setOpen(index)}/>)}</ul>:<p className="rounded-xl border border-[#56412e] bg-[#17120e] p-6 text-sm text-[#c3b19c]">Bu seçimde henüz sınıflandırılmış proje fotoğrafı bulunmuyor. Diğer kategorilere veya Instagram çalışmalarımıza göz atabilirsiniz.</p>}
+              <p className="mt-4 text-xs leading-6 text-[#978777]">Kullanım alanı sınıflandırması mevcut ürün kategorilerine dayanır. Kategorisi belirtilmeyen çalışmalar yalnızca “Tüm çalışmalar” altında gösterilir.</p>
+            </> : <div className="rounded-2xl border border-[#6b543b]/50 bg-[#1a1512] p-8"><p className="text-sm text-[#c5b19a]">Henüz yayınlanmış proje fotoğrafı bulunmuyor. Güncel işlerimizi Instagram'dan inceleyebilirsiniz.</p><a className="mt-4 inline-flex items-center gap-2 text-sm text-[#deb887]" href="https://www.instagram.com/nill.mobilya/" target="_blank" rel="noopener noreferrer">Instagram paylaşımlarımız <ArrowUpRight size={15}/></a></div>}
+          </section>
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
             <div><p className="text-xs font-semibold uppercase tracking-[.22em] text-[#c49c6b]">INSTAGRAM / ÇALIŞMALAR</p><h2 className="mt-3 font-display text-[clamp(2.5rem,3.5vw,4.3rem)] leading-[1.04] text-[#f0dec9]">Atölyeden Yeni Paylaşımlar</h2><p className="mt-4 max-w-[680px] text-sm leading-7 text-[#b8a898]">Üretim süreçlerimiz, tamamlanan işlerimiz ve atölyemizden en yeni kareler. Her gönderi gerçek Instagram paylaşımına bağlıdır.</p></div>
             <a href="https://www.instagram.com/nill.mobilya/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-[#96734b]/60 px-4 py-3 text-sm text-[#e1bc8b] hover:bg-[#35271b]"><Instagram size={16}/> Instagram'da tümünü gör <ArrowUpRight size={15}/></a>
           </div>
           {instagramEntries.length>0 ? <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{instagramEntries.map((entry,index)=><InstagramPost key={entry.url+index} entry={entry} index={index}/>)}</div> : <div className="rounded-2xl border border-[#6b543b]/50 bg-[#1a1512] p-8 text-center"><p className="text-sm text-[#c5b19a]">Paylaşımlarımızı Instagram profilimizden inceleyebilirsiniz.</p><a href="https://www.instagram.com/nill.mobilya/" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm text-[#deb887]">Instagram'a git <ArrowUpRight size={15}/></a></div>}
           <p className="mt-5 text-xs leading-6 text-[#978777]">Gönderiler doğrudan Instagram üzerinden yüklenir. Bazı gönderiler, Instagram veya tarayıcı ayarlarına bağlı olarak görüntülenmeyebilir.</p>
-          {items.length>0&&<div className="mt-14 border-t border-[#53402e]/55 pt-9">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-4"><h3 className="font-display text-3xl text-[#ead6c1]">Proje Fotoğrafları</h3><div className="flex flex-wrap gap-2" role="group" aria-label="Proje kategorisi">{[["all","Tümü"] as const,...chips].map(([key,label])=><button type="button" key={key} onClick={()=>setCategory(key)} aria-pressed={category===key} className={cn("rounded-full border px-4 py-2 text-xs",category===key?"border-[#c7a06b] bg-[#5a3d20] text-[#f3e4cd]":"border-[#56412e] text-[#b5a18d] hover:border-[#b48a5d]")}>{label}</button>)}</div></div>
-            {visible.length>0?<ul className="flex flex-wrap gap-[10px] after:grow-[10000] after:content-['']" style={{"--row-h":"clamp(170px,14.1vw,300px)"} as CSSProperties}>{visible.map((item,index)=><Tile key={item.image} item={item} index={index} onOpen={()=>setOpen(index)}/>)}</ul>:<p className="text-sm text-[#b4a28f]">Bu kategoride henüz fotoğraf bulunmuyor.</p>}
-          </div>}
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-[#765536]/50 bg-[linear-gradient(120deg,#211710,#39291c,#171310)] px-6 py-7 md:px-9">
             <div className="flex items-center gap-4"><Instagram size={33} className="shrink-0 text-[#d5a165]"/><div><h3 className="font-display text-2xl text-[#f0dfc9] md:text-3xl">Bizi Instagram'da Takip Edin</h3><p className="mt-1 text-xs leading-6 text-[#bcaa95] md:text-sm">Yeni projeler, özel üretimler ve atölyeden güncel paylaşımlar için @nill.mobilya.</p></div></div>
             <a href="https://www.instagram.com/nill.mobilya/" target="_blank" rel="noopener noreferrer" className="rounded-xl bg-[#c29964] px-6 py-3 text-sm font-semibold text-[#21150e] hover:bg-[#d8ae77]">@nill.mobilya ↗</a>
@@ -378,9 +402,10 @@ function Sergimiz() {
               <div className="flex items-end justify-between gap-6 px-6 py-4">
                 <div>
                   <DialogTitle className="font-display text-2xl font-normal leading-tight">{current.title}</DialogTitle>
-                  <DialogDescription className="mt-1 text-[10px] uppercase tracking-[0.18em] text-foreground/60">
-                    {current.place} · {current.year}
-                  </DialogDescription>
+                  {(current.place || current.year) && <DialogDescription className="mt-1 text-[10px] uppercase tracking-[0.18em] text-foreground/60">
+                    {[current.place,current.year].filter(Boolean).join(" · ")}
+                  </DialogDescription>}
+                  <a href={whatsappProductOfferUrl({product:current.title,productUrl:typeof window !== "undefined" ? window.location.origin+"/sergimiz" : undefined})} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-lg border border-[#b18a59]/75 bg-[#b18a59]/15 px-3 py-2 text-xs font-semibold text-[#e8c99d] transition-colors hover:bg-[#b18a59]/25">Benzer bir iş için teklif al <ArrowUpRight size={15}/></a>
                 </div>
                 <p className="text-xs tabular-nums text-foreground/50">{(open ?? 0) + 1} / {visible.length}</p>
               </div>
