@@ -209,12 +209,12 @@ function Index() {
           <div className="nil-project-hero__shell">
             <div className="nil-project-hero__main">
               <div className="nil-project-hero__copy">
-                <p className="nil-project-hero__eyebrow"><span>MİMARLIK · GAYRİMENKUL · PROJE ORTAKLIĞI</span><i aria-hidden="true"/></p>
-                <h1>Büyük Projelerinizde<br/><em>Birlikte İmza Atalım.</em></h1>
-                <p className="nil-project-hero__lead">Mimarlık ofisleri, müteahhitler ve gayrimenkul projeleri için özel üretim ve uygulama çözümleri. Projenizin kapsamına göre anahtar teslim seçeneklerini birlikte değerlendirelim.</p>
+                <p className="nil-project-hero__eyebrow"><span>NİL MOBİLYA · ÖZEL ÜRETİM VE AHŞAP TASARIM</span><i aria-hidden="true"/></p>
+                <h1>Mekânınıza Özel Tasarım,<br/><em>Ölçünüze Özel Üretim.</em></h1>
+                <p className="nil-project-hero__lead">Eviniz, ofisiniz veya işletmeniz için ölçünüze ve ihtiyacınıza uygun mobilya ve ahşap uygulamalar üretiyoruz. Size uygun çözümleri birlikte planlayalım.</p>
                 <div className="nil-project-hero__actions">
-                  <a className="nil-project-hero__primary" href="https://wa.me/905360236146?text=Merhaba%2C%20Nil%20Mobilya%20ile%20b%C3%BCy%C3%BCk%20projemizde%20i%C5%9F%20ortakl%C4%B1%C4%9F%C4%B1%20hakk%C4%B1nda%20g%C3%B6r%C3%BC%C5%9Fmek%20istiyoruz." target="_blank" rel="noopener noreferrer">Projenizi değerlendirelim <ArrowUpRight size={17}/></a>
-                  <a className="nil-project-hero__secondary" href="#koleksiyon">Koleksiyonu incele <ArrowRight size={17}/></a>
+                  <a className="nil-project-hero__primary" href="#koleksiyon">Evime Özel Mobilya <ArrowRight size={17}/></a>
+                  <a className="nil-project-hero__secondary" href="#kurumsal-is-ortakligi">İşletmem İçin <ArrowRight size={17}/></a>
                 </div>
                 <div className="mt-5 flex w-full max-w-[540px] justify-center">
                   <Link to="/sergimiz" className="group inline-flex items-center gap-2.5 border-b border-[#c8a06b]/65 pb-2 text-[12px] font-medium tracking-[.06em] text-[#e2c29a] transition-colors hover:border-[#ead0a9] hover:text-white">
@@ -225,9 +225,9 @@ function Index() {
                 </div>
               </div>
               <aside className="nil-project-hero__services" aria-label="Proje çözümlerimiz">
-                <div><Layers3 aria-hidden="true"/><span><strong>Anahtar Teslim Seçenekleri</strong><small>Proje kapsamına göre planlama</small></span></div>
-                <div><Ruler aria-hidden="true"/><span><strong>Projeye Özel Üretim</strong><small>Ölçünüze ve tasarımınıza uygun</small></span></div>
-                <div><ShieldCheck aria-hidden="true"/><span><strong>Uzun Vadeli İş Ortaklığı</strong><small>Birlikte sürdürülebilir çözümler</small></span></div>
+                <div><Layers3 aria-hidden="true"/><span><strong>Konut İçin Özel Üretim</strong><small>Mutfak, dolap ve yaşam alanı mobilyaları</small></span></div>
+                <div><Ruler aria-hidden="true"/><span><strong>İşletmeler İçin Çözümler</strong><small>Banko, ofis ve mağaza mobilyaları</small></span></div>
+                <div><ShieldCheck aria-hidden="true"/><span><strong>Ölçünüze Göre Üretim</strong><small>Mekâna ve kullanım ihtiyacına uygun</small></span></div>
                 <div><Diamond aria-hidden="true"/><span><strong>Özenli İşçilik</strong><small>Malzemede ve detayda kalite</small></span></div>
               </aside>
             </div>
