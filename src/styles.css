@@ -5181,3 +5181,91 @@ html:not(.nil-staged) .nil-stage #koleksiyon .kcr-card {
     min-width: 0;
   }
 }
+
+
+/* Hero portfolio CTA: same total width as the two primary actions. */
+.nil-project-hero__cta-group {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+}
+.nil-project-hero__cta-group .nil-project-hero__actions {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.nil-project-hero__portfolio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 25px;
+  padding: 13px 21px;
+  border: 1px solid rgba(196,163,107,.55);
+  border-radius: 9px;
+  background: linear-gradient(110deg,rgba(34,27,22,.87),rgba(14,13,12,.76));
+  color: #ebd1a7;
+  box-shadow: inset 0 1px rgba(255,235,199,.065),0 10px 28px rgba(0,0,0,.21);
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.nil-project-hero__portfolio:hover {
+  border-color: #dbb67d;
+  background: linear-gradient(110deg,rgba(54,41,28,.93),rgba(24,19,15,.85));
+  transform: translateY(-2px);
+}
+.nil-project-hero__portfolio:focus-visible {
+  outline: 2px solid #e1ba7c;
+  outline-offset: 3px;
+}
+.nil-project-hero__portfolio-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  border: 1px solid rgba(210,171,112,.4);
+  border-radius: 8px;
+  background: rgba(192,147,86,.12);
+  color: #e1b677;
+}
+.nil-project-hero__portfolio-label {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: clamp(19px,1.65vw,25px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: .008em;
+}
+.nil-project-hero__portfolio-arrow {
+  flex: 0 0 auto;
+  color: #d8af76;
+  transition: transform .25s ease;
+}
+.nil-project-hero__portfolio:hover .nil-project-hero__portfolio-arrow {
+  transform: translate(3px,-3px);
+}
+@media (max-width: 620px) {
+  .nil-project-hero__cta-group { display: flex; width: 100%; }
+  .nil-project-hero__cta-group .nil-project-hero__actions {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+  }
+  .nil-project-hero__portfolio {
+    min-height: 62px;
+    margin-top: 20px;
+    padding: 11px 14px;
+    gap: 9px;
+  }
+  .nil-project-hero__portfolio-icon { width: 35px; height: 35px; flex-basis: 35px; }
+  .nil-project-hero__portfolio-label { font-size: clamp(18px,5vw,23px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nil-project-hero__portfolio,
+  .nil-project-hero__portfolio-arrow { transition: none; }
+}
