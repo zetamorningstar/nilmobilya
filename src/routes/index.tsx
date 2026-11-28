@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Diamond, Layers3, Leaf, Ruler, ShieldCheck, Truck, Headset, Building2, Handshake, KeyRound, Sofa, DraftingCompass, Gem, ClipboardList } from "lucide-react";
+import { Armchair, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Diamond, Layers3, Leaf, Ruler, ShieldCheck, Truck, Headset, Building2, Handshake, KeyRound, Sofa, DraftingCompass, Gem, ClipboardList } from "lucide-react";
 import { useState, type PointerEvent } from "react";
 
 import diningImage from "@/assets/nil-dining.jpg";
@@ -181,7 +181,7 @@ function Index() {
                     className="group inline-flex w-full items-center gap-3 rounded-lg border border-[#c4a36b]/65 bg-[#201a15]/90 px-4 py-3 text-[#ebd1a7] shadow-[0_10px_28px_rgba(0,0,0,.25)] transition-colors hover:border-[#e0bc82] hover:bg-[#33271d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0bc82]"
                     style={{ display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: "12px", width: "100%", minHeight: "60px", marginTop: "15px", padding: "12px 16px", border: "1px solid rgba(196,163,107,.65)", borderRadius: "9px", background: "rgba(32,26,21,.94)", color: "#ebd1a7", textDecoration: "none", boxSizing: "border-box" }}
                   >
-                    <span aria-hidden="true" className="grid shrink-0 place-items-center rounded-md border border-[#d2ab70]/40 bg-[#c09356]/10 text-[#e1b677]" style={{ display: "grid", placeItems: "center", flex: "0 0 38px", width: "38px", height: "38px", border: "1px solid rgba(210,171,112,.4)", borderRadius: "7px" }}><Diamond size={21} strokeWidth={1.5}/></span>
+                    <span aria-hidden="true" className="grid shrink-0 place-items-center rounded-md border border-[#d2ab70]/40 bg-[#c09356]/10 text-[#e1b677]" style={{ display: "grid", placeItems: "center", flex: "0 0 38px", width: "38px", height: "38px", border: "1px solid rgba(210,171,112,.4)", borderRadius: "7px" }}><Armchair size={20} strokeWidth={1.7}/></span>
                     <span className="min-w-0 flex-1 text-left font-semibold leading-snug" style={{ display: "block", flex: "1 1 auto", minWidth: 0, fontSize: "clamp(15px,1.2vw,18px)", fontWeight: 600, lineHeight: 1.35, textAlign: "left", whiteSpace: "normal" }}>Yaptığımız Ürünleri Gör</span>
                     <ArrowUpRight size={19} className="shrink-0 text-[#d8af76] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ flexShrink: 0 }} aria-hidden="true"/>
                   </Link>
