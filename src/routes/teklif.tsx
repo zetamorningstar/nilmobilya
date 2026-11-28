@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ClipboardList, Clock3, Handshake, Layers3, Ruler, ShieldCheck, Sofa, BedDouble, CookingPot, BriefcaseBusiness, DoorOpen, Grid2X2, Store, Sparkles, MessageCircle, ArrowUpRight } from "lucide-react";
-import { WHATSAPP_NUMBER } from "@/lib/sales";
+import { WHATSAPP_NUMBER, whatsappOfferUrl } from "@/lib/sales";
 
 export const Route = createFileRoute("/teklif")({
   head:()=>({meta:[{title:"Projeniz İçin Teklif Alın | Nil Mobilya"},{name:"description",content:"Özel üretim mobilya ve mimari ahşap projeleriniz için birkaç adımda WhatsApp üzerinden teklif görüşmesi başlatın."}]}),
@@ -84,13 +84,14 @@ function QuoteWizard(){
       <Link to="/" className="inline-flex items-center gap-2 rounded-full border border-[#987b54]/65 bg-[#211a15]/65 px-4 py-2.5 text-xs text-[#e2c8a0] backdrop-blur transition-colors hover:border-[#d4b580]">Siteye Dön <ArrowUpRight size={14}/></Link>
     </header>
 
-    <div className="relative mx-auto grid min-h-[calc(100svh-78px)] max-w-[1700px] items-center gap-8 px-5 py-12 md:px-[4.5vw] lg:grid-cols-[minmax(0,.84fr)_minmax(0,1.16fr)] lg:gap-[clamp(28px,4vw,76px)] lg:py-10">
+    <div className="relative mx-auto grid min-h-[calc(100svh-78px)] max-w-[1700px] items-center gap-5 px-4 py-7 sm:px-5 md:px-[4.5vw] lg:grid-cols-[minmax(0,.84fr)_minmax(0,1.16fr)] lg:gap-[clamp(28px,4vw,76px)] lg:py-10">
       <section className="flex min-w-0 flex-col justify-center py-4 lg:pr-2">
         <div className="mb-9 flex items-center gap-3 text-[10px] uppercase tracking-[.26em] text-[#d2b589]">
           <span className="h-px w-6 bg-[#b99a6e]"/> PROJENİZİ BİRLİKTE PLANLAYALIM <span className="h-px w-6 bg-[#b99a6e]"/>
         </div>
         <h1 className="font-display text-[clamp(48px,5vw,83px)] font-normal leading-[1.08] tracking-[-.03em] text-[#f6eee4]">Akıllı <span className="text-[#d9af73]">Teklif</span></h1>
         <p className="mt-6 max-w-[480px] text-[clamp(13px,1.03vw,16px)] leading-[1.85] text-[#e0d1c0]">İhtiyaçlarınızı birkaç adımda paylaşın, size özel mobilya çözümleri için teklif görüşmesini birlikte başlatalım.</p>
+        <a href={whatsappOfferUrl()} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[#c4a36b]/70 bg-[#c4a36b]/15 px-5 py-3 text-center text-sm font-semibold text-[#f0d1a4] transition-colors hover:bg-[#c4a36b]/25 sm:w-fit"><MessageCircle size={18} aria-hidden="true"/> Form doldurmadan WhatsApp’tan yaz <ArrowUpRight size={16} aria-hidden="true"/></a>
         <div className="mt-10 grid max-w-[480px] grid-cols-2 gap-x-5 gap-y-6 text-[12px] text-[#e5d8c5]">
           <div className="flex items-center gap-3"><Ruler size={20} className="shrink-0 text-[#d3ac73]"/> Ölçüye özel üretim</div>
           <div className="flex items-center gap-3"><Layers3 size={20} className="shrink-0 text-[#d3ac73]"/> Size özel tasarım</div>
@@ -101,7 +102,7 @@ function QuoteWizard(){
       </section>
 
       <section className="relative min-w-0">
-        <div className="mx-auto w-full max-w-[760px] rounded-[26px] border border-[#b4966d]/65 bg-[linear-gradient(145deg,rgba(29,23,19,.95),rgba(24,19,16,.94))] p-5 shadow-[0_30px_100px_rgba(0,0,0,.35)] backdrop-blur-lg sm:p-8 xl:p-9">
+        <div className="mx-auto w-full max-w-[760px] rounded-[20px] border border-[#b4966d]/65 bg-[linear-gradient(145deg,rgba(29,23,19,.95),rgba(24,19,16,.94))] p-4 shadow-[0_30px_100px_rgba(0,0,0,.35)] backdrop-blur-lg sm:p-8 xl:p-9">
           <div className="mb-5 flex items-center justify-between gap-4"><p className="text-[10px] font-semibold tracking-[.20em] text-[#c4a36b]">ADIM {String(step+1).padStart(2,"0")} <span className="text-[#9d8a70]">/ 05</span></p><span className="text-[11px] text-[#b8aa97]">{Math.round(((step+1)/5)*100)} tamamlandı</span></div>
           <div className="mb-7 h-[3px] w-full overflow-hidden rounded-full bg-[#5f4d37]/55"><div className="h-full rounded-full bg-[#c4a36b] transition-all duration-300" style={{width:`${((step+1)/5)*100}%`}}/></div>
           <h2 className="mt-2 font-display text-[clamp(23px,2.1vw,33px)] leading-tight">{["Projenizi tanıyalım","Ölçü ve konum bilgileri","Tasarım tercihleri","İletişim bilgileriniz","Talebiniz hazır"][step]}</h2>
