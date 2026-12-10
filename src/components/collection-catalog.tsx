@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, ChevronDown, Heart, Ruler, Info, Layers3, Expand, MessageCircle, ClipboardList, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Heart, Ruler, Info, Layers3, Expand, MessageCircle, ClipboardList, Search, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,22 @@ type Sort = "oner" | "isim";
 
 export function CollectionCatalog({ collection }: { collection: Collection }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [productionNoticeDismissed, setProductionNoticeDismissed] = useState(false);
+  useEffect(() => {
+    try {
+      setProductionNoticeDismissed(sessionStorage.getItem("nil-production-notice-dismissed-v1") === "1");
+    } catch {
+      // The notice remains available when browser storage is disabled.
+    }
+  }, []);
+  const dismissProductionNotice = () => {
+    setProductionNoticeDismissed(true);
+    try {
+      sessionStorage.setItem("nil-production-notice-dismissed-v1", "1");
+    } catch {
+      // Dismissal still works for the current page.
+    }
+  };
   const [sort, setSort] = useState<Sort>("oner");
   const [query, setQuery] = useState("");
   const [materialFilter, setMaterialFilter] = useState("all");
@@ -204,18 +220,25 @@ export function CollectionCatalog({ collection }: { collection: Collection }) {
           </Link>
         </div>
 
-        <section aria-labelledby="nil-custom-production-heading" className="mb-9 grid items-center gap-5 rounded-2xl border border-[#66533a] bg-[#191714]/90 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <div>
-            <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#c9a771]">Kendi atölyemizde üretim</p>
-            <h2 id="nil-custom-production-heading" className="font-display text-2xl leading-tight text-[#e8e1d7] md:text-3xl">Standart Koleksiyonun Ötesinde</h2>
-            <p className="mt-3 max-w-[800px] text-sm leading-relaxed text-[#cec9c2]">Standart ürünlerimizi yerel işletmelere yönelik ürettiğimiz için web sitemizde bu ürünlerden sınırlı sayıda örnek sergiliyoruz. Asıl çalışma alanımız, müşterilerimizin ihtiyaçlarına ve mimari projelerine özel mobilya tasarımı ve üretimidir.</p>
-            <p className="mt-2 max-w-[800px] text-sm leading-relaxed text-[#cec9c2]">Bireysel müşteriler, işletmeler ve mimarlık ofisleri için çizim, ölçü, malzeme ve renk tercihlerine uygun üretim yapıyoruz. Koleksiyonumuzda yer almayan tasarımlar için de bizimle iletişime geçebilirsiniz.</p>
-          </div>
-          <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
-            <Link to="/teklif" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#bd9e6b] px-5 py-3 text-center text-xs font-semibold text-[#171614] transition-colors hover:bg-[#d7b884]">Özel Üretim Talebi Oluştur <ArrowRight size={15}/></Link>
-            <Link to="/" hash="iletisim" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#947a51] px-5 py-3 text-center text-xs font-medium text-[#d7b884] transition-colors hover:bg-[#302b24]">Projeniz İçin İletişime Geçin <ArrowRight size={15}/></Link>
-          </div>
-        </section>
+        {!productionNoticeDismissed && (
+          <aside aria-labelledby="nil-custom-production-heading" className="relative mb-8 overflow-hidden rounded-xl border border-[#9b7e50]/75 border-l-[3px] bg-[#211d17] p-4 pr-12 shadow-[0_8px_30px_rgba(0,0,0,.22)] sm:p-5 sm:pr-14">
+            <button type="button" onClick={dismissProductionNotice} aria-label="Bilgilendirmeyi kapat" className="absolute right-2 top-2 grid size-9 place-items-center rounded-full text-[#c9b79a] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-[#d7b884]">
+              <X size={18} aria-hidden="true"/>
+            </button>
+            <div className="flex items-start gap-3 sm:gap-4">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#b89b6a]/40 bg-[#b89b6a]/10 text-[#d7b884]" aria-hidden="true"><Info size={19}/></span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#c9a771]">Koleksiyon hakkında</p>
+                <h2 id="nil-custom-production-heading" className="mt-1 font-display text-xl leading-tight text-[#f0e6d7] sm:text-2xl">Üretimimiz koleksiyonumuzla sınırlı değil.</h2>
+                <p className="mt-2 max-w-[850px] text-[13px] leading-relaxed text-[#d6cdc0] sm:text-sm">Standart ürünlerimizi yalnızca yerel işletmelere yönelik ürettiğimiz için koleksiyonumuzda sınırlı sayıda ürün sergiliyoruz. Ağırlıklı olarak müşterilerimize ve mimari projelere özel tasarım ve mobilya üretimi yapıyoruz. Çizim, ölçü, malzeme ve renk tercihlerinize uygun taleplerinizi kendi atölyemizde hayata geçiriyoruz.</p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <Link to="/teklif" className="inline-flex min-h-9 items-center gap-2 rounded-md bg-[#bd9e6b] px-3 py-2 text-xs font-semibold text-[#171614] transition-colors hover:bg-[#d7b884]">Özel Üretim Talebi Oluştur <ArrowRight size={14}/></Link>
+                  <Link to="/" hash="iletisim" className="inline-flex min-h-9 items-center gap-2 text-xs font-medium text-[#d7b884] underline-offset-4 hover:underline">Projeniz için iletişime geçin <ArrowRight size={14}/></Link>
+                </div>
+              </div>
+            </div>
+          </aside>
+        )}
 
         {collection.slug===ALL_SLUG && !query && materialFilter==="all" &&
         <section aria-label="Koleksiyon kategorileri" className="mb-11">
