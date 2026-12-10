@@ -204,6 +204,19 @@ export function CollectionCatalog({ collection }: { collection: Collection }) {
           </Link>
         </div>
 
+        <section aria-labelledby="nil-custom-production-heading" className="mb-9 grid items-center gap-5 rounded-2xl border border-[#66533a] bg-[#191714]/90 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.18em] text-[#c9a771]">Kendi atölyemizde üretim</p>
+            <h2 id="nil-custom-production-heading" className="font-display text-2xl leading-tight text-[#e8e1d7] md:text-3xl">Standart Koleksiyonun Ötesinde</h2>
+            <p className="mt-3 max-w-[800px] text-sm leading-relaxed text-[#cec9c2]">Standart ürünlerimizi yerel işletmelere yönelik ürettiğimiz için web sitemizde bu ürünlerden sınırlı sayıda örnek sergiliyoruz. Asıl çalışma alanımız, müşterilerimizin ihtiyaçlarına ve mimari projelerine özel mobilya tasarımı ve üretimidir.</p>
+            <p className="mt-2 max-w-[800px] text-sm leading-relaxed text-[#cec9c2]">Bireysel müşteriler, işletmeler ve mimarlık ofisleri için çizim, ölçü, malzeme ve renk tercihlerine uygun üretim yapıyoruz. Koleksiyonumuzda yer almayan tasarımlar için de bizimle iletişime geçebilirsiniz.</p>
+          </div>
+          <div className="flex flex-col gap-2 sm:flex-row lg:flex-col">
+            <Link to="/teklif" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#bd9e6b] px-5 py-3 text-center text-xs font-semibold text-[#171614] transition-colors hover:bg-[#d7b884]">Özel Üretim Talebi Oluştur <ArrowRight size={15}/></Link>
+            <Link to="/" hash="iletisim" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#947a51] px-5 py-3 text-center text-xs font-medium text-[#d7b884] transition-colors hover:bg-[#302b24]">Projeniz İçin İletişime Geçin <ArrowRight size={15}/></Link>
+          </div>
+        </section>
+
         {collection.slug===ALL_SLUG && !query && materialFilter==="all" &&
         <section aria-label="Koleksiyon kategorileri" className="mb-11">
           <div className="mb-5 flex items-baseline justify-between gap-3"><h2 className="font-display text-2xl text-[#e8e1d7] md:text-3xl">Kategorileri Keşfedin</h2><span className="text-[11px] text-[#b4aea4]">{categoryCards.length} kategori</span></div>
