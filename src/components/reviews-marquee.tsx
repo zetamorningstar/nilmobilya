@@ -74,7 +74,7 @@ export function ReviewsMarquee() {
           <div className="nil-review-page__rating"><span>Puanınız</span><div role="group" aria-label="Yıldız puanı">{[1,2,3,4,5].map(n=><button key={n} type="button" aria-label={n+" yıldız"} aria-pressed={rating===n} onClick={()=>setRating(n)}><Star size={23} fill={n<=rating?"currentColor":"none"}/></button>)}</div></div>
           <label className={field}><span>Yorumunuz</span><textarea name="body" rows={3} required minLength={10} maxLength={1200} placeholder="Deneyiminizi yazın..."/></label>
           <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off"/></div>
-          <label className="mb-3 flex items-start gap-2 text-xs"><input type="checkbox" required className="mt-1"/><span>Görünecek adımın, yorumumun ve eklediğim konumun herkese açık yayınlanacağını biliyorum. Açık adres, telefon veya başka kişilerin bilgilerini paylaşmıyorum.</span></label>
+          <label className="mb-3 flex items-start gap-2 text-xs"><input type="checkbox" required className="mt-1"/><span>Görünecek adımın, puanımın, yorumumun ve isteğe bağlı eklediğim konumun herkese açık yayımlanmasına açık rıza veriyorum. Açık adres, telefon veya başka kişilerin bilgilerini paylaşmıyorum.</span></label>
           <p className="nil-review-page__disclaimer mb-3"><a className="underline" href="/yasal/kvkk-aydinlatma">KVKK aydınlatma metni</a> · Yorumlar sipariş doğrulamasından geçmemektedir.</p>
           <div className="nil-review-page__actions"><button type="button" disabled={busy} onClick={()=>setOpen(false)}>Vazgeç</button><button type="submit" disabled={busy} className="nil-review-page__submit disabled:opacity-50"><Send size={17}/>{busy?"Gönderiliyor…":"Yorumu Gönder"}</button></div>
         </form>}

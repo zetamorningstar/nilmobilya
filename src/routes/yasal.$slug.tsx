@@ -28,8 +28,8 @@ function LegalPage() {
         <p className="mt-10 text-[11px] uppercase tracking-[.24em] text-[#c6a679]">Kurumsal / Yasal</p>
         <h1 className="mt-3 font-serif text-4xl leading-tight sm:text-6xl">{doc.title}</h1>
         {legalDraft && <aside role="note" aria-label="Yasal metin taslak uyarısı" className="mt-6 rounded-xl border border-amber-600/45 bg-amber-950/20 px-5 py-4 text-sm leading-7 text-amber-100">
-          <strong className="block font-semibold">Bu sayfa henüz tamamlanmamış bir taslaktır.</strong>
-          İşletmenin resmî kimlik bilgileri ve bazı veri işleme ayrıntıları doğrulanmayı bekliyor. Bu içerik nihai sözleşme, eksiksiz KVKK aydınlatması veya siparişe özel ön bilgilendirme yerine geçmez. Satış koşulları için sipariş vermeden önce yazılı bilgi isteyin.
+          <strong className="block font-semibold">{slug === "kvkk-aydinlatma" ? "Veri sorumlusu kimliği ve aktarım bilgileri teyit bekliyor." : "Bu sayfa henüz tamamlanmamış bir taslaktır."}</strong>
+          {slug === "kvkk-aydinlatma" ? "Bu metin mevcut site özelliklerine göre güncellenmiştir; resmî veri sorumlusu kimliği ve yurt dışı aktarım şartları teyit edilene kadar eksiksiz aydınlatma olarak değerlendirilmemelidir." : "İşletmenin resmî kimlik bilgileri ve bazı veri işleme ayrıntıları doğrulanmayı bekliyor. Bu içerik nihai sözleşme, eksiksiz KVKK aydınlatması veya siparişe özel ön bilgilendirme yerine geçmez. Satış koşulları için sipariş vermeden önce yazılı bilgi isteyin."}
         </aside>}
         <p className="mt-5 text-sm leading-7 text-[#c6b9a9]">{doc.description}</p>
         <div className="mt-10 border-t border-[#6b5539]/65" />

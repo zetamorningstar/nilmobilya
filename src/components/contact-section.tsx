@@ -132,6 +132,7 @@ export function ContactSection() {
                 <ChevronDown aria-hidden="true" strokeWidth={1.4} />
               </div>
               <textarea required value={form.mesaj} onChange={set("mesaj")} placeholder="Mesajınız *" aria-label="Mesajınız" className="ct-field ct-span ct-area" />
+              <p className="ct-span text-xs leading-5 text-[#c7bfb3]">İletişim bilgilerinizin işlenmesi hakkında <a href="/yasal/kvkk-aydinlatma" className="underline">KVKK aydınlatma metnini</a> inceleyebilirsiniz.</p>
               <div className="ct-span ct-send">
                 <button type="submit" className="ct-btn">
                   <span>Mesaj gönder</span>
