@@ -6,6 +6,7 @@ type Body = {
   name?: string;
   spot?: { x: number; y: number } | null;
   note?: string;
+  photoConsent?: boolean;
 };
 
 function describeSpot(spot: Body["spot"]) {
@@ -22,8 +23,12 @@ export const Route = createFileRoute("/api/room-compose")({
         const key = process.env["LOVABLE_API_KEY"];
         if (!key) return new Response("Missing LOVABLE_API_KEY", { status: 500 });
 
-        const { room, furniture, name = "furniture piece", spot = null, note = "" } =
+        const { room, furniture, name = "furniture piece", spot = null, note = "", photoConsent } =
           (await request.json()) as Body;
+
+        if (photoConsent !== true) {
+          return Response.json({ error: "Görsel işleme izni gerekli." }, { status: 400 });
+        }
 
         if (!room?.startsWith("data:image/") || !furniture?.startsWith("data:image/")) {
           return new Response(JSON.stringify({ error: "Oda fotoğrafı ve mobilya görseli gerekli" }), {

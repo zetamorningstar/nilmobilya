@@ -63,6 +63,7 @@ function TryAtHome() {
   const [note, setNote] = useState("");
   const [result, setResult] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [photoConsent, setPhotoConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -79,7 +80,7 @@ function TryAtHome() {
   }
 
   async function generate() {
-    if (!room) return;
+    if (!room || !photoConsent) return;
     setLoading(true);
     setError(null);
     setResult(null);
@@ -88,7 +89,7 @@ function TryAtHome() {
       const response = await fetch("/api/room-compose", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ room, furniture, name: selected.name, spot, note }),
+        body: JSON.stringify({ room, furniture, name: selected.name, spot, note, photoConsent }),
       });
       if (!response.ok) {
         const body = (await response.json().catch(() => ({}))) as { error?: string };
@@ -224,11 +225,12 @@ function TryAtHome() {
             />
           </div>
 
+          <div className="space-y-3 text-xs leading-5 text-muted-foreground"><p>Fotoğrafınız ve notunuz görsel oluşturmak için Lovable ve Google altyapısına gönderilir. Kişi, kimlik belgesi ve açık adres içeren görseller yüklemeyin. <a href="/yasal/kvkk-aydinlatma" className="underline">KVKK aydınlatma metni</a>.</p><label className="flex items-start gap-2"><input type="checkbox" checked={photoConsent} onChange={e=>setPhotoConsent(e.target.checked)} className="mt-1"/><span>Oda fotoğrafımın ve notumun bu görseli oluşturmak için işlenmesine açık rıza veriyorum.</span></label></div>
           <Button
             variant="gold"
             size="lg"
             className="h-12 w-full px-6 text-xs uppercase"
-            disabled={!room || loading}
+            disabled={!room || loading || !photoConsent}
             onClick={generate}
           >
             {loading ? <Loader2 className="animate-spin" /> : <Sparkles />}
