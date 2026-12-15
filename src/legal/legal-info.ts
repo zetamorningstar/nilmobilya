@@ -7,6 +7,7 @@
  */
 export const legalInfo = {
   brand: "Nil Mobilya",
+  operatingName: "Nil Dekorasyon",
   website: "https://nilmobilyatasarim.com",
   sellerName: "[SATIŞI GERÇEKLEŞTİREN İŞLETMENİN RESMÎ UNVANI - DOLDURULACAK]",
   sellerAddress: "[İŞLETMENİN RESMÎ TEBLİGAT ADRESİ - KAYITLA TEYİT EDİLECEK]",
