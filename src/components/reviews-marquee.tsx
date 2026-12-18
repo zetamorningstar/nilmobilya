@@ -81,7 +81,7 @@ export function ReviewsMarquee() {
         {notice&&<p className="nil-review-page__notice" role="status">{notice}</p>}
         {failed&&<p className="nil-review-page__notice" role="status">Yorum sistemi şu anda erişilebilir değil.</p>}
       </div>
-      <div className="nil-review-page__results" data-s="fade">
+      <div className="nil-review-page__results" data-s="fade" style={{overflowY:"auto",overscrollBehavior:"contain"}}>
         <h3>Ziyaretçi Yorumları</h3>
         <p className="text-xs text-[#bda58e] mb-2">Yorumlar ziyaretçiler tarafından paylaşılır; alışveriş ve konum doğrulanmaz.</p>
         {failed?<p>Yorumlar yüklenemiyor.</p>:!ready?<p>Yorumlar yükleniyor…</p>:reviews.length===0?<div className="nil-review-page__empty"><MessageCircle size={32}/><strong>Henüz yorum bulunmuyor.</strong><p>İlk yorumu siz yazın.</p></div>:

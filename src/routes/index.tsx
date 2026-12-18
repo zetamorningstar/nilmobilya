@@ -8,6 +8,7 @@ import dolapPhoto2 from "@/assets/unitevedolapofis.jpg";
 import dolapPhoto3 from "@/assets/dolapsiyah.jpg";
 import { Button } from "@/components/ui/button";
 import { useHoverPreview } from "@/components/hover-preview";
+import { StageScroll } from "@/components/stage-scroll";
 import { ReviewsMarquee } from "@/components/reviews-marquee";
 import { SiteMenu } from "@/components/site-menu";
 import { SiteSearch } from "@/components/site-search";
@@ -98,6 +99,7 @@ function Index() {
   return (
     <main className="min-h-screen text-foreground">
       <GraphiteCinema />
+      <StageScroll />
 
       {/* Sabit arka plan: koyu villa salonu. Fotoğraf: public/bg-villa.jpg */}
    <div aria-hidden="true" className="nil-bg">
@@ -166,7 +168,7 @@ function Index() {
           <div className="nil-project-hero__shade" aria-hidden="true"/>
           <div className="nil-project-hero__shell">
             <div className="nil-project-hero__main">
-              <div className="nil-project-hero__copy">
+              <div className="nil-project-hero__copy" data-s="fade">
                 <p className="nil-project-hero__eyebrow"><span>NİL MOBİLYA · ÖZEL ÜRETİM VE AHŞAP TASARIM</span><i aria-hidden="true"/></p>
                 <h1>Mekânınıza Özel Tasarım,<br/><em>Ölçünüze Özel Üretim.</em></h1>
                 <p className="nil-project-hero__lead">Eviniz, ofisiniz veya işletmeniz için ölçünüze ve ihtiyacınıza uygun mobilya ve ahşap uygulamalar üretiyoruz. Size uygun çözümleri birlikte planlayalım.</p>
@@ -187,14 +189,14 @@ function Index() {
                   </Link>
                 </div>
               </div>
-              <aside className="nil-project-hero__services" aria-label="Proje çözümlerimiz">
+              <aside className="nil-project-hero__services" data-s="frame" aria-label="Proje çözümlerimiz">
                 <div><Layers3 aria-hidden="true"/><span><strong>Konut İçin Özel Üretim</strong><small>Mutfak, dolap ve yaşam alanı mobilyaları</small></span></div>
                 <div><Ruler aria-hidden="true"/><span><strong>İşletmeler İçin Çözümler</strong><small>Banko, ofis ve mağaza mobilyaları</small></span></div>
                 <div><ShieldCheck aria-hidden="true"/><span><strong>Ölçünüze Göre Üretim</strong><small>Mekâna ve kullanım ihtiyacına uygun</small></span></div>
                 <div><Diamond aria-hidden="true"/><span><strong>Özenli İşçilik</strong><small>Malzemede ve detayda kalite</small></span></div>
               </aside>
             </div>
-            <div className="nil-project-hero__footer" aria-label="Çalışma alanlarımız">
+            <div className="nil-project-hero__footer" data-s="fade" aria-label="Çalışma alanlarımız">
               <div><Layers3 aria-hidden="true"/><span><strong>Özel Üretim Mobilya</strong><small>Mekâna özel, özgün tasarımlar</small></span></div>
               <div><Ruler aria-hidden="true"/><span><strong>Ticari Proje Desteği</strong><small>Ofis, konut ve işletmeler</small></span></div>
               <div><Truck aria-hidden="true"/><span><strong>Uygulama Çözümleri</strong><small>Üretim ve montaj planlaması</small></span></div>

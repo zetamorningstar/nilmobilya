@@ -162,7 +162,8 @@ export function initStage(options: { persist?: boolean } = {}) {
   if (!stage) return undefined;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
   if (window.innerHeight < MIN_HEIGHT) return undefined;
-  // Hybrid touchscreen laptops can report a coarse pointer even with a mouse.\n  // Keep cinematic transitions on desktop-sized viewports.\n  // Narrow layouts still use natural scrolling to avoid clipping content.\n  if (window.innerWidth < 1100) return undefined;
+  // Narrow layouts still use natural scrolling to avoid clipping content.
+  if (window.innerWidth < 1100) return undefined;
 
   const root = document.documentElement;
   const scenes = Array.from(stage.querySelectorAll<HTMLElement>(".nil-scene"));
@@ -302,7 +303,7 @@ export function initStage(options: { persist?: boolean } = {}) {
   };
   const goTo = (target: number) => {
     if (target < 0 || target >= scenes.length) return;
-    if (document.querySelector(".nil-intro, .nil-opening")) return;
+    if (document.querySelector(".nil-intro, .nil-opening, .nil-cinema")) return;
     if (target === cur) return;
     const from = scenes[cur]!;
     const to = scenes[target]!;
@@ -343,8 +344,24 @@ export function initStage(options: { persist?: boolean } = {}) {
   let lastWheel = 0;
   let lastStep = 0;
   let prevAbs = 0;
+  // Keep the review form, review list, menus and other scrollable content usable.
+  const isInteractive = (target: EventTarget | null) =>
+    target instanceof Element &&
+    Boolean(target.closest("input, textarea, select, [contenteditable='true'], [role='dialog'], .nil-review-page__form"));
+  const canScrollInside = (target: EventTarget | null, delta: number) => {
+    let el = target instanceof Element ? target : null;
+    while (el && el !== stage && el !== document.body) {
+      if (el instanceof HTMLElement && /^(auto|scroll)$/.test(getComputedStyle(el).overflowY)) {
+        const max = el.scrollHeight - el.clientHeight;
+        if (max > 1 && (delta > 0 ? el.scrollTop < max - 1 : el.scrollTop > 1)) return true;
+      }
+      el = el.parentElement;
+    }
+    return false;
+  };
   const onWheel = (e: WheelEvent) => {
-    if (e.ctrlKey) return;
+    if (e.defaultPrevented || e.ctrlKey || isInteractive(e.target)) return;
+    if (!transitioning && canScrollInside(e.target, e.deltaY)) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     e.preventDefault();
     const now = performance.now();
@@ -367,10 +384,12 @@ export function initStage(options: { persist?: boolean } = {}) {
     sx = e.touches[0]!.clientX;
   };
   const onTouchEnd = (e: TouchEvent) => {
+    if (e.defaultPrevented || isInteractive(e.target)) return;
     const t = e.changedTouches[0]!;
     const dy = sy - t.clientY;
     const dx = sx - t.clientX;
     if (Math.abs(dy) < 48 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+    if (!transitioning && canScrollInside(e.target, dy)) return;
     step(dy > 0 ? 1 : -1);
   };
   window.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -379,7 +398,9 @@ export function initStage(options: { persist?: boolean } = {}) {
   const onKey = (e: KeyboardEvent) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     const t = e.target as HTMLElement;
-    if (t.closest("input, textarea, select, [contenteditable='true']")) return;
+    if (isInteractive(t)) return;
+    const scrollDelta = ["ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey) ? -1 : 0;
+    if (scrollDelta && !transitioning && canScrollInside(t, scrollDelta)) return;
     if (e.key === "ArrowDown" || e.key === "PageDown") step(1);
     else if (e.key === "ArrowUp" || e.key === "PageUp") step(-1);
     else if (e.key === " " && !t.closest("button, a, [role='button']")) step(e.shiftKey ? -1 : 1);
@@ -403,8 +424,9 @@ export function initStage(options: { persist?: boolean } = {}) {
 
   /* Genişlik / font değişince satırları yeniden hesapla */
   let lastW = window.innerWidth;
+  let disposed = false;
   const refit = () => {
-    if (transitioning) return;
+    if (disposed || transitioning) return;
     splitAll();
   };
   let rt = 0;
@@ -440,6 +462,7 @@ export function initStage(options: { persist?: boolean } = {}) {
   }
 
   return () => {
+    disposed = true;
     if (transitionTimer !== undefined) window.clearTimeout(transitionTimer);
     if (revealFallbackTimer !== undefined) window.clearTimeout(revealFallbackTimer);
     panelAnimations.forEach((animation) => animation.cancel());
